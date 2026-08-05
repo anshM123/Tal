@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="film">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talon — Continuous improvement for autonomous flight</title>
+<meta name="description" content="Talon is the continuous improvement system for autonomous flight. It discovers failures, isolates counterexamples, diagnoses mechanisms, proposes repairs and verifies them against a protected independent evaluator.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Talon">
+<meta property="og:description" content="Make autonomy earn its next flight.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body data-page="home">
+
+<a class="skip" href="#film">Skip to content</a>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <a class="nav__brand" href="index.html" aria-label="Talon home">
+    <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="mark__hook" d="M4.4 5.1 C13.9 5.6 19.4 9.6 19.4 14.3 C19.4 18.5 15.9 21.1 12.5 21.1 C9.5 21.1 7.5 19.2 7.3 16.7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <rect x="11.5" y="13.2" width="3.2" height="3.2" fill="var(--sig)"/>
+      <circle class="mark__pulse" r="1.1" fill="var(--sig)" style="offset-path:path('M4.4 5.1 C13.9 5.6 19.4 9.6 19.4 14.3 C19.4 18.5 15.9 21.1 12.5 21.1 C9.5 21.1 7.5 19.2 7.3 16.7')"/>
+    </svg>
+    <span class="nav__word">Talon.</span>
+    <span class="nav__instr mono" id="nav-instr" aria-hidden="true">
+      <span data-instr="sim">SIM 01</span><span data-instr="state">STATE NOMINAL</span><span data-instr="t">T+00.0</span>
+    </span>
+  </a>
+  <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="navlinks">Menu</button>
+  <div class="nav__links" id="navlinks">
+    <a href="system.html">System</a>
+    <a href="research.html">Research</a>
+    <a href="company.html">Company</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a class="btn nav__cta" href="contact.html">Request access</a>
+</nav>
+
+<!-- ============================ WEBGL STAGE ============================ -->
+<div id="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+
+  <div id="hud" class="hud">
+    <div class="hud__head mono">
+      <span id="hud-sim">SIM 01 · ARRAY 07 · ROW 14</span>
+      <span id="hud-state" class="hud__state" data-state="nominal">NOMINAL</span>
+    </div>
+    <dl class="hud__tel" id="hud-tel">
+      <div><dt>ALT AGL</dt><dd data-tel="alt">—</dd></div>
+      <div><dt>GROUND SPEED</dt><dd data-tel="vel">—</dd></div>
+      <div><dt>VERTICAL</dt><dd data-tel="sink">—</dd></div>
+      <div><dt>POSE CONFIDENCE</dt><dd data-tel="perc">—</dd></div>
+      <div><dt>LATERAL BIAS</dt><dd data-tel="loc">—</dd></div>
+      <div><dt>CONTROL RESIDUAL</dt><dd data-tel="ctrl">—</dd></div>
+      <div><dt>CLEARANCE</dt><dd data-tel="plan">—</dd></div>
+      <div><dt>LOCALIZATION</dt><dd data-tel="policy">—</dd></div>
+    </dl>
+  </div>
+
+  <div id="scrim" class="scrim"></div>
+</div>
+
+<div class="stagenote mono" id="stagenote">
+  <span>Every figure on this page is computed live by a demonstration autonomy model running in your browser. No customer data.</span>
+</div>
+
+<button class="sound" id="sound" aria-pressed="false" title="Sound is off">
+  <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="mono">Sound</span>
+</button>
+
+<!-- ============================ FILM ============================ -->
+<main id="film">
+
+  <!-- 01 ---------------------------------------------------------- -->
+  <section class="act" data-act="hero" style="--len:130">
+    <div class="act__hold">
+      <div class="wrap hero">
+        <p class="mono hero__eyebrow">Autonomous inspection · 240&nbsp;MW array · 41 minutes after sunset</p>
+        <h1 class="display hero__title"><span>Talon.</span></h1>
+        <div class="hero__foot">
+          <p class="lede hero__lede">Autonomy works until reality finds the case you never tested.</p>
+          <p class="mono hero__scroll"><span class="scrollrule"></span>Scroll to begin</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ---------------------------------------------------------- -->
+  <section class="act" data-act="station" style="--len:95">
+    <div class="act__hold">
+      <div class="wrap copy copy--left">
+        <p class="mono">Nominal</p>
+        <p class="h3">A 25&nbsp;kg inspection multirotor holding station three metres above row&nbsp;14, working its way along the array in the last usable light.</p>
+        <p class="body">Nothing here is unusual. The aircraft has flown this mission hundreds of times. Every number on this page is produced by a model of it running in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ---------------------------------------------------------- -->
+  <section class="act" data-act="drift" style="--len:160">
+    <div class="act__hold">
+      <div class="wrap copy copy--left">
+        <p class="mono mono--warn">Localization degrading</p>
+        <p class="h3">As the sun drops, the panels stop being texture and start being mirrors.</p>
+        <p class="body">Visual-inertial odometry needs features that stay put. A specular array at last light gives it reflections that move with the aircraft instead. Pose confidence decays, the lateral estimate acquires a bias, and the controller flies off station while believing it is holding position.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ---------------------------------------------------------- -->
+  <section class="act" data-act="depart" style="--len:140">
+    <div class="act__hold">
+      <div class="wrap copy copy--right">
+        <p class="mono mono--warn">Control residual rising</p>
+        <p class="h3">It is correcting an estimate that is wrong, and the correction is what puts it over the glass.</p>
+        <p class="body">The tracker re-anchors on a different reflection. The perceived error changes sign, and the controller answers a step change with everything it has. A rolled disc also carries less than its own weight, so the aircraft is now banking and sinking at the same time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ---------------------------------------------------------- -->
+  <section class="act" data-act="brink" style="--len:100">
+    <div class="act__hold">
+      <div class="wrap failure">
+        <h2 class="display failure__word">Imminent.</h2>
+        <dl class="failure__meta mono" id="failure-meta"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ---------------------------------------------------------- -->
+  <section class="act" data-act="catch" style="--len:190">
+    <div class="act__hold">
+      <div class="wrap catch">
+        <h2 class="display catch__word">Talon.</h2>
+        <p class="mono catch__sub">Interception · <span id="catch-t">T+11.74 s</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ---------------------------------------------------------- -->
+  <section class="act" data-act="lift" style="--len:120">
+    <div class="act__hold">
+      <div class="wrap copy copy--left">
+        <p class="mono">The system</p>
+        <p class="h2">Talon finds where autonomy fails, turns those failures into targeted improvements, proves the improvements work, and returns the aircraft to the field stronger than it left.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ---------------------------------------------------------- -->
+  <section class="act" data-act="tunnel" style="--len:180">
+    <div class="act__hold">
+      <div class="wrap copy copy--left">
+        <p class="mono">Where it has to work</p>
+        <p class="h3">No sky, no satellites, no second attempt — a two-metre clearance either side and a light every eight metres.</p>
+        <p class="body">The environments that most need autonomous inspection are the ones least willing to forgive it. A utility tunnel removes every convenience the aircraft was tuned around and leaves only the parts of the stack that are actually right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 ---------------------------------------------------------- -->
+  <section class="act" data-act="rail" style="--len:170">
+    <div class="act__hold">
+      <div class="wrap copy copy--right">
+        <p class="mono">The same aircraft, a different world</p>
+        <p class="h3">Live conductors at seven metres, moving steel below, and structures that change faster than the map of them.</p>
+        <p class="body">Every one of these corridors has its own failure modes, and none of them appear in the test plan that was written before the aircraft ever flew there. They appear in the field, once, and usually only once.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 ---------------------------------------------------------- -->
+  <section class="act" data-act="discover" style="--len:200">
+    <div class="act__hold">
+      <div class="wrap copy copy--dense copy--left">
+        <p class="mono mono--num">01 — Discover</p>
+        <p class="h2">Find the failure conditions normal testing misses.</p>
+        <p class="body">One incident is one point. Talon searches the space around it: the same mission executed across every operating dimension that could have contributed, each run actually executed, the failing regions emerging rather than being drawn. Then it reduces the failure to the smallest scenario that still reproduces it.</p>
+        <ul class="axes mono" id="axes-list"></ul>
+        <div class="ladder" id="ladder"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ---------------------------------------------------------- -->
+  <section class="act" data-act="improve" style="--len:190">
+    <div class="act__hold">
+      <div class="wrap copy copy--dense copy--right">
+        <p class="mono mono--num">02 — Improve</p>
+        <p class="h2">Turn a failure into a targeted change, not a guess.</p>
+        <p class="body">A counterexample is only useful if you know which part of the stack produced it. The chain below is what the simulation actually recorded; the change set addresses that mechanism specifically.</p>
+        <ol class="chain" id="chain"></ol>
+        <div class="delta" id="delta"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 ---------------------------------------------------------- -->
+  <section class="act" data-act="verify" style="--len:215">
+    <div class="act__hold">
+      <div class="wrap copy copy--dense copy--left">
+        <p class="mono mono--num">03 — Verify</p>
+        <p class="h2">Prove the fix works, without creating new failures.</p>
+        <p class="body">The evaluator holds scenarios the repair process is never allowed to see. A candidate is run against the target failure, then against everything it previously passed, and only a verdict comes back out. Optimising against the exam is how autonomy learns to pass tests instead of learning to fly.</p>
+        <div class="gates" id="gates"></div>
+        <div class="budget" id="budget"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 ---------------------------------------------------------- -->
+  <section class="act" data-act="deploy" style="--len:170">
+    <div class="act__hold">
+      <div class="wrap copy copy--center">
+        <p class="mono mono--num">04 — Deploy</p>
+        <p class="h2">Return stronger autonomy to the field — and start again.</p>
+        <p class="body">Every deployment produces the operating experience that seeds the next search. The loop is the product: discovery, improvement, verification and release, running continuously, so that the fleet that flies next month is measurably better than the one that flew this one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 ---------------------------------------------------------- -->
+  <section class="act act--doc" data-act="platform" style="--len:150">
+    <div class="wrap doc">
+      <div class="doc__col">
+        <p class="mono">What it is</p>
+        <p class="h3">Talon is not a fleet dashboard, a mission planner, an observability tool, a data generator or another simulator. It sits above all of them.</p>
+      </div>
+      <div class="doc__col">
+        <p class="body">It is the improvement infrastructure connecting failures, simulations, data, models, autonomy software, evaluation and deployment — effectively a CI/CD system for physical autonomy. Instead of asking whether the software compiles, it asks whether the aircraft actually became better.</p>
+        <p class="body">Its advantage compounds. Across aircraft, sensors, environments, autonomy stacks and missions, Talon can accumulate knowledge about recurring failure mechanisms and the kinds of corrective experience that actually resolve them — a failure-to-repair intelligence layer no single fleet can build alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 ---------------------------------------------------------- -->
+  <section class="act act--doc" data-act="audience" style="--len:120">
+    <div class="wrap doc">
+      <div class="doc__col">
+        <p class="mono">Who it is for</p>
+        <p class="h3">The user is the autonomy engineer. The customer is the organisation responsible for making autonomous aircraft reliable.</p>
+      </div>
+      <div class="doc__col">
+        <ul class="who">
+          <li>Drone autonomy startups</li>
+          <li>UAV manufacturers</li>
+          <li>Delivery-drone companies</li>
+          <li>Industrial inspection companies</li>
+          <li>Warehouse and logistics robotics</li>
+          <li>Aerial robotics laboratories</li>
+          <li>Navigation, perception, planning and controls teams</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 ---------------------------------------------------------- -->
+  <section class="act" data-act="return" style="--len:180">
+    <div class="act__hold">
+      <div class="wrap copy copy--left">
+        <p class="mono mono--pass" id="return-tag">Candidate active — v27.5</p>
+        <p class="h2">The same aircraft. The same array. The same last light.</p>
+        <p class="body">Identical conditions, one different autonomy version. This time the estimate is not trusted until it is worth trusting, the aircraft holds its station, and nothing has to come and catch it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 ---------------------------------------------------------- -->
+  <section class="act" data-act="cta" style="--len:170">
+    <div class="act__hold">
+      <div class="wrap cta">
+        <h2 class="display cta__word"><span>Make autonomy</span><span>earn its next flight.</span></h2>
+        <div class="cta__row">
+          <a class="btn btn--solid" href="contact.html">Request access</a>
+          <a class="btn" href="research.html">Explore the research</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <div class="foot__word">Talon.</div>
+        <p class="foot__tag">Make autonomy earn its next flight.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="system.html">System</a>
+        <a href="research.html">Research</a>
+        <a href="company.html">Company</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__base">
+      <span>Talon</span>
+      <span id="fps-note"></span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/home.js"></script>
+<script type="module" src="assets/js/ui/nav.js"></script>
+</body>
+</html>
